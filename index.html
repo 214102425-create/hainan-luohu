@@ -1,0 +1,579 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>海南落户入学自助服务系统</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p1:#667EEA;--p2:#764BA2;--p3:#4A00E0;--g0:#0B6A4A;--gb:#E8F5EE;--n1:#F8F9FC;--n2:#E8ECF4;--n3:#C8CFE0;--n5:#6B7A99;--n6:#4A5677;--n7:#2D3555;--n8:#1A1F36;--r:16px;--f:'Inter','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;--shadow:0 4px 24px rgba(102,126,234,.08);--shadow-h:0 8px 40px rgba(102,126,234,.15);--glow:0 0 30px rgba(102,126,234,.1)}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);color:var(--n7);background:var(--n1);line-height:1.8;font-size:15px;background-image:radial-gradient(circle at 25% 0,rgba(102,126,234,.03) 0%,transparent 50%),radial-gradient(circle at 75% 100%,rgba(118,75,162,.03) 0%,transparent 50%)}
+.h{background:linear-gradient(135deg,#1a1f36 0%,#2d3555 40%,#667EEA 100%);color:#fff;padding:0 24px;position:relative;overflow:hidden}
+.h::before{content:'';position:absolute;top:-50%;right:-20%;width:60%;height:200%;background:radial-gradient(ellipse,rgba(102,126,234,.15) 0%,transparent 70%);pointer-events:none}
+.h::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent)}
+.hi{max-width:1200px;margin:0 auto;padding:18px 20px 14px;position:relative;z-index:2}
+.hb{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);padding:6px 16px;border-radius:20px;font-size:12px;margin-bottom:20px;border:1px solid rgba(255,255,255,.12);letter-spacing:.5px}
+.h h1{font-size:clamp(18px,2.5vw,26px);margin-bottom:4px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(135deg,#fff,rgba(255,255,255,.75));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.h p{font-size:clamp(15px,2vw,17px);opacity:.85;max-width:600px;line-height:1.7;color:rgba(255,255,255,.85)}
+.nb{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--n2);box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.ni{max-width:1200px;margin:0 auto;display:flex;gap:2px;padding:0 16px;overflow-x:auto}
+.ni a{flex-shrink:0;padding:16px 24px;font-size:14px;font-weight:600;color:var(--n5);border-bottom:2px solid transparent;text-decoration:none;transition:all .25s;white-space:nowrap;letter-spacing:.3px}
+.ni a:hover{color:var(--p1)}.ni a.on{color:var(--p1);border-bottom-color:var(--p1)}
+.se{max-width:1200px;margin:0 auto;padding:56px 20px 72px}
+.st{font-size:clamp(24px,3vw,30px);margin-bottom:6px;font-weight:700;color:var(--n8);letter-spacing:-.3px}
+.sd{color:var(--n5);margin-bottom:32px;font-size:14px;border-left:3px solid var(--p1);padding-left:14px}
+.cd{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:28px;margin-bottom:24px;border:1px solid var(--n2);transition:box-shadow .3s}
+.cd:hover{box-shadow:var(--shadow-h)}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:14px;border-bottom:2px solid var(--n1)}.ch h3{font-size:17px;color:var(--n7);font-weight:700}
+.tg{display:inline-block;padding:3px 12px;border-radius:6px;font-size:11px;font-weight:700;margin-right:6px;white-space:nowrap;letter-spacing:.3px;text-transform:uppercase}
+.tp{background:linear-gradient(135deg,#EDE9FE,#C4B5FD);color:#5B21B6}.tb{background:linear-gradient(135deg,#DBEAFE,#93C5FD);color:#1D4ED8}.tg2{background:linear-gradient(135deg,#D1FAE5,#6EE7B7);color:#065F46}.to{background:linear-gradient(135deg,#FEF3C7,#FCD34D);color:#92400E}.tr{background:linear-gradient(135deg,#FEE2E2,#FCA5A5);color:#991B1B}
+.ac{border:1px solid var(--n2);border-radius:var(--r);overflow:hidden;margin-bottom:12px;transition:all .3s;background:#fff;animation:fadeUp .4s ease}@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.ac:hover{border-color:var(--p1);box-shadow:0 2px 12px rgba(102,126,234,.08)}
+.ab{display:flex;align-items:center;gap:10px;width:100%;padding:18px 22px;background:#fff;border:none;cursor:pointer;font-size:14px;font-weight:600;color:var(--n7);text-align:left;font-family:var(--f);transition:background .2s;letter-spacing:.2px}
+.ab:hover{background:var(--n1)}.ab .ar{margin-left:auto;transition:transform .35s cubic-bezier(.4,0,.2,1);font-size:11px;color:var(--n3)}.ab.on .ar{transform:rotate(180deg)}.ab.on{background:var(--n1);border-bottom:1px solid var(--n2)}
+.a1{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1)}
+.a2{padding:18px 22px 28px;font-size:14px;color:var(--n6);line-height:2.1;background:var(--n1)}
+.pb{background:#fff;border-radius:10px;padding:16px 18px;margin:12px 0;border-left:3px solid var(--p1);box-shadow:0 1px 4px rgba(0,0,0,.04)}.pb h4{font-size:13px;color:var(--p1);font-weight:700;margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase}
+.df{background:linear-gradient(135deg,#F5F7FF,#EEF0FF);border-radius:12px;padding:18px 22px;margin:14px 0;border:1px solid rgba(102,126,234,.15)}.df h4{font-size:13px;color:var(--p1);font-weight:700;margin-bottom:8px;letter-spacing:.5px}.df p{font-size:13px;line-height:2;color:var(--n6)}
+.fl{counter-reset:s;padding-left:0;list-style:none;margin:8px 0}.fl li{counter-increment:s;padding:5px 0 5px 34px;position:relative;line-height:1.8}.fl li::before{content:counter(s);position:absolute;left:0;top:5px;width:24px;height:24px;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(102,126,234,.2)}
+.ms{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:start}@media(max-width:960px){.ms{grid-template-columns:1fr}}
+.fg{margin-bottom:18px}.fg label{display:block;font-weight:600;font-size:12px;color:var(--n6);margin-bottom:6px;letter-spacing:.3px;text-transform:uppercase}
+.fg select{width:100%;padding:11px 14px;border:1.5px solid var(--n2);border-radius:10px;font-size:14px;background:#fff;font-family:var(--f);cursor:pointer;transition:all .25s;outline:none;color:var(--n7);padding-right:32px}
+.fg select:focus{border-color:var(--p1);box-shadow:0 0 0 4px rgba(102,126,234,.1)}
+.fg select:hover{border-color:var(--n3)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:12px 28px;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--f);transition:all .3s;letter-spacing:.3px;justify-content:center}
+.bp{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;box-shadow:0 4px 16px rgba(102,126,234,.25)}.bp:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(102,126,234,.35)}
+.bs{background:var(--n1);color:var(--n6);border:1px solid var(--n2)}.bs:hover{background:var(--n2);border-color:var(--n3)}
+.mr{display:none}.mr.s{display:block}
+.mta{background:#fff;border-radius:10px;padding:18px 20px;margin-bottom:14px;border:1px solid rgba(102,126,234,.1);border-left:3px solid var(--p1)}.mta h4{color:var(--n7);font-size:15px;font-weight:700}
+.th{background:linear-gradient(135deg,#F8F9FF,#EEF0FF);border-radius:12px;padding:18px 22px;margin-bottom:20px;border:1px solid rgba(102,126,234,.12)}.th p{font-size:13px;color:var(--n6);line-height:1.8}
+.ci{text-align:center;padding:36px 24px;background:#fff;border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:16px;border:1px solid var(--n2);transition:all .3s}
+.ci:hover{box-shadow:var(--shadow-h);transform:translateY(-2px)}
+.ci .bi{font-size:40px;margin-bottom:10px;display:block}.ci h4{font-size:16px;color:var(--n7);font-weight:700;margin-bottom:4px}.ci p{font-size:14px;color:var(--n5)}
+.ft{text-align:center;padding:24px 20px;color:var(--n5);font-size:13px;border-top:1px solid var(--n2);background:#fff;margin-left:210px}
+
+.layout{display:flex;min-height:calc(100vh - 56px);background:var(--n1)}
+.sidebar{width:210px;flex-shrink:0;position:fixed;top:56px;left:0;background:#fff;border-right:1px solid var(--n2);padding:16px 0;height:calc(100vh - 56px);overflow-y:auto;z-index:50}
+.sidebar-brand{padding:4px 20px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--n3)}
+.sidelink{display:block;padding:10px 20px;font-size:13px;font-weight:500;color:var(--n6);text-decoration:none;border-left:3px solid transparent;transition:all .2s;cursor:pointer}
+.sidelink:hover{color:var(--p1);background:var(--n1)}
+.sidelink.on{color:var(--p1);border-left-color:var(--p1);background:rgba(102,126,234,.06);font-weight:600}
+.sidebar-sub{padding:0 0 4px 16px}
+.sub-link{display:block;padding:6px 20px;font-size:12px;color:var(--n5);text-decoration:none;border-left:2px solid transparent;transition:all .2s;cursor:pointer}
+.sub-link:hover{color:var(--p1);border-left-color:var(--p1)}
+.main-content{flex:1;margin-left:210px;min-width:0;overflow-y:auto;scroll-behavior:smooth}html{scroll-behavior:smooth}
+.h .hi p{font-size:clamp(12px,1.5vw,14px)}
+
+.main-content::-webkit-scrollbar{width:6px}.main-content::-webkit-scrollbar-track{background:transparent}.main-content::-webkit-scrollbar-thumb{background:var(--n3);border-radius:3px}.sidebar::-webkit-scrollbar{width:4px}.sidebar::-webkit-scrollbar-track{background:transparent}.sidebar::-webkit-scrollbar-thumb{background:var(--n3);border-radius:2px}
+</style></head><body>
+<header class="h"><div class="hi"><div class="hb">海南自由贸易港 一站式服务</div><h1>海南落户 · 入学服务</h1><p>全面汇聚海南省落户政策与中小学入学政策，提供政策查询、自助适配评估与咨询通道</p></div></header>
+
+<div class="layout">
+<nav class="sidebar">
+  <div class="sidebar-brand">目录导航</div>
+  <a href="#policy" class="sidelink on" data-target="policy">政策汇总</a>
+  <div class="sidebar-sub">
+    <a href="#s01-talent" class="sub-link">高层次人才认定</a>
+    <a href="#grp-stl" class="sub-link">落户政策</a>
+    <a href="#grp-enr" class="sub-link">入学政策</a>
+    <a href="#grp-rel" class="sub-link">配套政策</a>
+  </div>
+  <a href="#adapt" class="sidelink" data-target="adapt">自身适配</a>
+  <a href="#contact" class="sidelink" data-target="contact">咨询通道</a>
+</nav>
+<main class="main-content"><section class="se" id="policy">
+<div class="st">政策汇总</div>
+<div class="sd">按类别浏览政策内容，点击条目展开查看完整文件原文</div>
+<div class="cd">
+<div class="ch"><h3>政策分类浏览</h3></div>
+<div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+<button class="btn bp" onclick="swt2('stl',this)">落户政策</button>
+<button class="btn bs" onclick="swt2('enr',this)">入学政策</button>
+<button class="btn bs" onclick="swt2('rel',this)">配套政策</button>
+</div>
+<div id="grp-stl">
+<div class="ac" id="s01-talent"><button class="ab" onclick="ta(this)"><span class="tg tp">无年龄限制</span> 高层次人才认定标准与落户政策 <span class="ar">▼</span></button><div class="a1"><div class="a2">
+
+<div class="pb"><h4>📄 政策依据</h4>《海南自由贸易港高层次人才分类标准（2026）》由中共海南省委人才工作领导小组办公室制定</div>
+
+<div class="df"><h4>一、编制说明</h4>
+<p><b>编制依据：</b>2026版《海南自由贸易港高层次人才分类标准》由中共海南省委人才工作领导小组办公室会同有关成员单位依据《海南自由贸易港建设总体方案》制定和实施。<br><br>
+<b>基本原则：</b>坚持德才兼备，坚持以创新能力、质量、实效、贡献为导向，坚持以市场认可、专业共同体认可和社会认可为基本依据评价人才。<br><br>
+<b>标准构成：</b>本标准包括<u>市场认可标准</u>和<u>专业和社会认可标准</u>两大部分。专业和社会认可标准具体分为热带农业、旅游业、互联网大数据和电信业、医疗和健康服务业、金融财税领域、现代物流业、石油化工新材料产业、教育和科研领域、宣传文化领域、哲学社科领域、体育（含电子竞技）产业、法律服务领域、航运和维修领域、规划与工程建筑（工业）设计领域、航天领域、海洋领域、管理领域等17个专业领域。<br><br>
+<b>认定方式：</b>符合本标准中任一条款，并从事相关工作的海南自由贸易港高层次人才，可依据《海南自由贸易港高层次人才认定管理办法》申请认定为该条款所在类别人才。区分市场认可标准、专业和社会认可标准获得相应优惠政策支持和服务保障待遇。</p></div>
+
+<div class="df"><h4>二、市场认可标准（A-E类）</h4>
+<p><b>A类人才（企业纳税≥10亿 / 个税≥3000万）：</b><br>
+①核心业务属于"4543"现代产业，近3年内在海南年度企业纳税总额达到10亿人民币的非国企主要经营管理人才（董事长、总经理）；②服务"4543"现代产业，近3年内在海南汇算清缴前年度缴纳个人所得税达到3000万人民币，或汇算清缴后连续2年年度缴纳个税达到500万人民币的人才。<br><br>
+<b>B类人才（企业纳税≥3亿 / 个税≥1500万）：</b><br>
+①核心业务属于"4543"现代产业，近3年内在海南年度企业纳税总额达到3亿人民币的非国企主要经营管理人才；②服务"4543"现代产业，近3年内在海南汇算清缴前年度缴纳个人所得税达到1500万人民币，或汇算清缴后连续2年年度缴纳个税达到250万人民币的人才。<br><br>
+<b>C类人才（企业纳税≥1亿 / 个税≥600万）：</b><br>
+①核心业务属于"4543"现代产业，近3年内在海南年度企业纳税总额达到1亿人民币的非国企主要经营管理人才；②服务"4543"现代产业，近3年内在海南汇算清缴前年度缴纳个人所得税达到600万人民币，或汇算清缴后连续2年年度缴纳个税达到100万人民币的人才。<br><br>
+<b>D类人才（企业纳税≥2500万 / 个税≥300万）：</b><br>
+①核心业务属于"4543"现代产业，近3年内在海南年度企业纳税总额达到2500万人民币的非国企主要经营管理人才；②服务"4543"现代产业，近3年内在海南汇算清缴前年度缴纳个人所得税达到300万人民币，或汇算清缴后连续2年年度缴纳个税达到50万人民币的人才。<br><br>
+<b>E类人才（企业纳税≥500万 / 个税≥30万）：</b><br>
+①核心业务属于"4543"现代产业，近3年内在海南年度企业纳税总额达到500万人民币的非国企主要经营管理人才；②服务"4543"现代产业，近3年内在海南汇算清缴前年度缴纳个人所得税达到30万人民币，或汇算清缴后连续2年年度缴纳个税达到5万人民币的人才。</p></div>
+
+<div class="df"><h4>三、专业和社会认可标准（17个行业领域）</h4>
+<p>以下按行业领域分类列出A-E类人才的详细认定标准。<br><br>
+<b>产业体系说明（"4543"现代产业）：</b><br>
+4大主导产业：旅游业、现代服务业（房地产业除外）、高新技术产业、热带特色高效农业<br>
+5向图强战略：生物育种、深海科技、商业航天、绿色低碳、数字经济<br>
+4新未来产业：[详见各领域标准]<br>
+3篇消费文章：离岛免税、医疗、教育</p></div>
+
+<div class="df"><h4>（一）热带农业</h4>
+<p><b>A类人才：</b><br>①世界粮食奖、沃尔夫奖、Bertebos奖、Louis Malassis国际农业奖、GCHERA世界农业奖获得者；国家最高科技奖、国家科技奖特等奖（第一完成人）；②中国科学院、中国工程院院士；③发达国家最高学术权威机构会员。<br><br>
+<b>B类人才：</b><br>①国家科技奖特等奖（第二、三完成人）、一等奖（第一、二完成人）、二等奖（第一完成人）；何梁何利成就奖；未来科学大奖（生命科学奖）；②新兴国家最高学术权威机构会员；③中国种业十大杰出人物。<br><br>
+<b>C类人才：</b><br>①国家科技奖一等奖（第三完成人）、二等奖（第二完成人）；中华农业英才奖；全国农牧渔业丰收奖一等奖（第一完成人）；神农杰出英才；②农业农村部"大国农匠"；全国十佳农民；中国杰出青年农民；③国家现代农业产业技术体系首席科学家；国家自然科学基金重点项目负责人、杰出青年基金项目负责人。<br><br>
+<b>D类人才：</b><br>①国家科技奖二等奖（第三完成人）、三等奖（第一完成人）；神农领军英才；省科技奖特等奖（第一、二完成人）、一等奖（第一完成人）；②省级技术能手；省级"南海工匠"；③国家现代农业产业技术体系岗位科学家、综合试验站站长；省级重点实验室/工程中心主任；④取得相关领域正高级职称人才。<br><br>
+<b>E类人才：</b><br>①神农青年英才；省科技奖二等奖（第一完成人）、三等奖（第一完成人）；②省级"南海新星"；③取得相关领域副高级职称或博士学位的专业技术人才；④高级技师（一级职业技能等级）人才。</p></div>
+
+<div class="df"><h4>（二）旅游业</h4>
+<p><b>A类人才：</b><br>①世界旅行奖、世界旅游大奖终身成就奖获得者；②中国旅游产业杰出贡献奖（飞马奖）获得者；③全球酒店集团300强企业总部主要经营管理人才。<br><br>
+<b>B类人才：</b><br>①世界旅游大奖（WTA）年度领军人物奖获得者；②全球酒店集团300强中国区主要经营管理人才；全球主题乐园TOP25总部主要经营管理者；③中国旅游集团20强企业主要经营管理人才。<br><br>
+<b>C类人才：</b><br>①中国旅游产业影响力案例涉及的主要经营管理人才；②全国旅游标准化示范单位主要经营管理人才；③五星级饭店、国家级旅游度假区主要经营管理人才；④全球酒店集团300强海南区域主要经营管理人才。<br><br>
+<b>D类人才：</b><br>①国家5A级旅游景区、国家级旅游休闲街区主要经营管理人才；②五星级饭店副总经理以上高级管理人才；③邮轮/游艇/低空旅游主要经营管理人才；④省级旅游度假区主要经营管理人才。<br><br>
+<b>E类人才：</b><br>①国家4A级旅游景区主要经营管理人才；②四星级饭店主要经营管理人才；③取得导游资格证的高级导游或外语导游；④取得相关领域副高级职称或高级技师资格的人才。</p></div>
+
+<div class="df"><h4>（三）互联网大数据和电信业</h4>
+<p><b>A类人才：</b><br>①图灵奖、香农奖、约翰·麦卡锡奖获得者；②国家最高科技奖、国家科技奖特等奖（第一完成人）；③中国科学院、中国工程院院士；④发达国家最高学术权威机构会员。<br><br>
+<b>B类人才：</b><br>①国家科技奖一等奖（第一、二完成人）、二等奖（第一完成人）；何梁何利成就奖；②"中国互联网名人堂"入选者；未来科学大奖（数学与计算机科学奖）；③新兴国家最高学术权威机构会员；④国家实验室主任、首席科学家。<br><br>
+<b>C类人才：</b><br>①国家科技奖一等奖（第三完成人）、二等奖（第二完成人）；中国专利金奖（第一完成人）；②全国杰出专业技术人才；国家自然科学基金创新研究群体项目负责人；③国家实验室、全国重点实验室副主任；国家级工业互联网平台主要负责人。<br><br>
+<b>D类人才：</b><br>①国家科技奖二等奖（第三完成人）；省科技奖一等奖（第一完成人）；②中国专利银奖（第一完成人）；③全国技术能手；④省级重点实验室/工程中心主任；⑤取得CMMI五级认证或DCMM四级以上认证企业核心技术骨干。<br><br>
+<b>E类人才：</b><br>①省科技奖二等奖（第一完成人）；②取得相关领域高级职称或博士学位人才；③高级技师（一级职业技能等级）人才；④持有华为HCIE/思科CCIE等顶级认证的网络技术专家。</p></div>
+
+<div class="df"><h4>（四）医疗和健康服务业</h4>
+<p><b>A类人才：</b><br>①诺贝尔生理学或医学奖、拉斯克奖获得者；②国家最高科技奖、国家科技奖特等奖（第一完成人）；③中国科学院、中国工程院院士；④发达国家最高学术权威机构会员。<br><br>
+<b>B类人才：</b><br>①国家科技奖一等奖（第一、二完成人）、二等奖（第一完成人）；②国医大师；白求恩奖章获得者；③中华医学会专科分会主任委员；④新兴国家最高学术权威机构会员。<br><br>
+<b>C类人才：</b><br>①国家科技奖一等奖（第三完成人）、二等奖（第二完成人）；②全国名中医；国家卫生健康突出贡献中青年专家；③中华医学会专科分会副主任委员；④国家级临床重点专科/重点学科负责人；⑤国家自然科学基金重点项目负责人。<br><br>
+<b>D类人才：</b><br>①国家科技奖二等奖（第三完成人）；省科技奖一等奖（第一完成人）；②省级名中医；省级临床重点专科/重点学科负责人；③省级三级甲等医院科室主任以上职务；④取得相关领域正高级职称人才。<br><br>
+<b>E类人才：</b><br>①省科技奖二等奖（第一完成人）；②省级三级医院科室副主任以上；③取得相关领域副高级职称或博士学位的专业技术人才；④持有执业医师证书且具有海外学习工作经历的人才。</p></div>
+
+<div class="df"><h4>（五）金融财税领域</h4>
+<p><b>A类人才：</b><br>①诺贝尔经济学奖获得者；②国家最高科技奖获得者；③中国科学院、中国工程院院士；④发达国家最高学术权威机构会员。<br><br>
+<b>B类人才：</b><br>①孙冶方经济科学奖著作奖、论文奖获得者；②张培刚发展经济学优秀成果奖获得者；③新兴国家最高学术权威机构会员。<br><br>
+<b>C类人才：</b><br>①孙冶方经济科学奖（合作研究成果第一完成人）；②刘诗白经济学奖获得者；③国家社会科学基金重大项目首席专家；④中央金融企业总部部门负责人或一级子公司主要负责人。<br><br>
+<b>D类人才：</b><br>①国家社会科学基金重点项目负责人；②省级金融企业总部主要经营管理人才；③持有CFA/FRM/ACCA等国际顶尖金融证书且从业8年以上人才；④取得相关领域正高级职称人才。<br><br>
+<b>E类人才：</b><br>①持有CPA/CFA/FRM等高级金融证书从业5年以上人才；②取得相关领域副高级职称或博士学位人才；③省级金融机构部门主要负责人。</p></div>
+
+<div class="df"><h4>（六）现代物流业</h4>
+<p><b>A类人才：</b><br>①全球物流企业50强总部主要经营管理人才；②国家科技奖特等奖（第一完成人）；③中国科学院、中国工程院院士。<br><br>
+<b>B类人才：</b><br>①全球物流企业50强中国区主要经营管理人才；②中国物流企业50强主要经营管理人才；③国家科技奖一等奖（第一完成人）。<br><br>
+<b>C类人才：</b><br>①中国物流企业50强主要经营管理人才（副总经理以上）；②国家5A级物流企业主要经营管理人才；③全国物流行业先进集体主要负责人。<br><br>
+<b>D类人才：</b><br>①国家4A级物流企业主要经营管理人才；②省级物流示范园区主要经营管理人才；③取得相关领域正高级职称人才。<br><br>
+<b>E类人才：</b><br>①国家3A级物流企业主要经营管理人才；②取得相关领域副高级职称或高级技师资格人才；③具有10年以上冷链/跨境电商物流管理经验人才。</p></div>
+
+<div class="df"><h4>（七）石油化工新材料产业</h4>
+<p><b>A类人才：</b><br>①诺贝尔化学奖获得者；②国家最高科技奖、国家科技奖特等奖（第一完成人）；③中国科学院、中国工程院院士；④发达国家最高学术权威机构会员。<br><br>
+<b>B类人才：</b><br>①国家科技奖一等奖（第一、二完成人）、二等奖（第一完成人）；②新兴国家最高学术权威机构会员；③何梁何利基金科学与技术成就奖获得者。<br><br>
+<b>C类人才：</b><br>①国家科技奖一等奖（第三完成人）、二等奖（第二完成人）；②中国专利金奖（第一完成人）；③国家自然科学基金重点项目负责人、杰出青年基金项目负责人；④世界500强化工企业中国区研发负责人。<br><br>
+<b>D类人才：</b><br>①省科技奖一等奖（第一完成人）；②中国专利银奖（第一完成人）；③全国技术能手；④省级重点实验室/工程中心主任；⑤取得相关领域正高级职称人才。<br><br>
+<b>E类人才：</b><br>①省科技奖二等奖（第一完成人）；②取得相关领域副高级职称或博士学位人才；③高级技师（一级职业技能等级）人才。</p></div>
+
+<div class="df"><h4>（八）教育和科研领域</h4>
+<p><b>A类人才：</b><br>①诺贝尔奖获得者；②国家最高科技奖获得者；③中国科学院、中国工程院院士；④发达国家最高学术权威机构会员；⑤国家自然科学奖特等奖（第一完成人）。<br><br>
+<b>B类人才：</b><br>①国家科技奖一等奖（第一、二完成人）；②国家教学成果奖特等奖（第一完成人）；③长江学者特聘教授；④国家杰出青年科学基金获得者；⑤新兴国家最高学术权威机构会员。<br><br>
+<b>C类人才：</b><br>①国家科技奖二等奖（第一完成人）；②国家教学成果奖一等奖（第一完成人）；③国家"万人计划"教学名师；④全国优秀教师；⑤国家自然科学基金重点项目负责人；⑥全国高校黄大年式教师团队负责人。<br><br>
+<b>D类人才：</b><br>①省科技奖一等奖（第一完成人）；②省级教学成果奖特等奖（第一完成人）；③省级教学名师；④博士生导师；⑤取得正高级职称且在本科高校任教10年以上人才。<br><br>
+<b>E类人才：</b><br>①省科技奖二等奖（第一完成人）；②省级教学成果奖一等奖（第一完成人）；③取得副高级职称或博士学位的高校教师；④具有海外知名大学访学经历1年以上人才。</p></div>
+
+<div class="df"><h4>（九）宣传文化领域</h4>
+<p><b>A类人才：</b><br>①诺贝尔文学奖获得者；②国家最高科技奖获得者；③中国科学院、中国工程院院士；④发达国家最高学术权威机构会员；⑤鲁迅文学奖、茅盾文学奖获得者。<br><br>
+<b>B类人才：</b><br>①全国精神文明建设"五个一工程"奖（第一完成人）；②中国新闻奖一等奖（第一完成人）；③长江韬奋奖获得者；④中国戏剧梅花奖获得者；⑤国家文化名家。<br><br>
+<b>C类人才：</b><br>①中国新闻奖二等奖（第一完成人）；②全国广播影视大奖（第一完成人）；③全国文化名家暨"四个一批"人才；④国家级非物质文化遗产代表性传承人。<br><br>
+<b>D类人才：</b><br>①省宣传文化系统"四个一批"人才；②省级非物质文化遗产代表性传承人；③取得正高级职称的新闻出版/广播电视/文化艺术专业人员。<br><br>
+<b>E类人才：</b><br>①省级新闻奖一等奖（第一完成人）；②取得副高级职称的宣传文化领域专业人员；③具有博士学位且从事宣传文化工作人才。</p></div>
+
+<div class="df"><h4>（十）哲学社科领域</h4>
+<p><b>A类人才：</b><br>①国家最高科技奖获得者；②中国科学院、中国工程院院士；③中国社会科学院学部委员；④发达国家最高学术权威机构会员。<br><br>
+<b>B类人才：</b><br>①国家社会科学基金重大项目首席专家（结项优秀）；②教育部高等学校科学研究优秀成果奖一等奖（第一完成人）；③长江学者特聘教授（哲学社科）；④新兴国家最高学术权威机构会员。<br><br>
+<b>C类人才：</b><br>①国家社会科学基金重点项目负责人（结项良好以上）；②教育部高等学校科学研究优秀成果奖二等奖（第一完成人）；③国家"万人计划"哲学社科领军人才；④全国文化名家。<br><br>
+<b>D类人才：</b><br>①国家社会科学基金一般项目负责人（结项良好以上）；②省级哲学社科优秀成果奖一等奖（第一完成人）；③取得正高级职称的哲学社科研究人员。<br><br>
+<b>E类人才：</b><br>①省级哲学社科优秀成果奖二等奖（第一完成人）；②取得副高级职称或博士学位的哲学社科研究人员。</p></div>
+
+<div class="df"><h4>（十一）体育（含电子竞技）产业</h4>
+<p><b>A类人才：</b><br>①奥运会金牌获得者（含运动员及主教练）；②国际足联世界杯冠军队伍成员；③国际电子竞技赛事冠军队伍核心成员；④国家体育总局体育荣誉奖章获得者。<br><br>
+<b>B类人才：</b><br>①奥运会银/铜牌获得者；②世锦赛冠军获得者；③亚运会金牌获得者；④国际知名职业体育联赛MVP获得者。<br><br>
+<b>C类人才：</b><br>①全运会金牌获得者；②亚锦赛冠军获得者；③国家体育产业示范基地主要负责人；④国际电子竞技赛事前三名队伍核心成员。<br><br>
+<b>D类人才：</b><br>①全运会银/铜牌获得者；②全国锦标赛冠军获得者；③国家级裁判员（高级）；④取得正高级职称的体育教练员/科研人员。<br><br>
+<b>E类人才：</b><br>①全国锦标赛前三名获得者；②国家一级裁判员；③取得副高级职称的体育专业人员；④高级体育经纪人资格人才。</p></div>
+
+<div class="df"><h4>（十二）法律服务领域</h4>
+<p><b>A类人才：</b><br>①中国科学院、中国工程院院士（法学相关）；②发达国家最高学术权威机构会员（法学）；③国家最高科技奖获得者（法学交叉学科）。<br><br>
+<b>B类人才：</b><br>①全国杰出法学人才；②国家社科基金重大项目（法学）首席专家；③中国法学会各研究会会长；④全国优秀律师荣誉称号获得者。<br><br>
+<b>C类人才：</b><br>①全国杰出青年法学家；②国家社科基金重点项目（法学）负责人；③中国法学会各研究会副会长；④全国优秀律师事务所主要负责人。<br><br>
+<b>D类人才：</b><br>①省级杰出青年法学家；②具有正高级职称且从业10年以上法律人才；③取得香港/澳门/台湾律师执业资格并在琼执业律师；④取得美国纽约州/英国/新加坡等境外律师执业资格并在琼执业。<br><br>
+<b>E类人才：</b><br>①取得副高级职称的法律人才；②具有博士学位且从事法律工作的专业人才；③具有8年以上执业经验的涉外律师。</p></div>
+
+<div class="df"><h4>（十三）航运和维修领域</h4>
+<p><b>A类人才：</b><br>①国家科技奖特等奖（第一完成人）获得者；②中国科学院、中国工程院院士；③全球十大航运企业总部主要负责人。<br><br>
+<b>B类人才：</b><br>①国家科技奖一等奖（第一完成人）；②全球十大航运企业中国区主要负责人；③中国十大港口企业主要负责人；④民航维修领军人才。<br><br>
+<b>C类人才：</b><br>①国家科技奖二等奖（第一完成人）；②中国航运百强企业主要负责人；③中国民航维修协会高级管理人员；④持有甲类一等船长/轮机长证书且从业15年以上。<br><br>
+<b>D类人才：</b><br>①省级航运/物流示范企业主要负责人；②持有甲类船长/轮机长证书且从业10年以上；③持有民用航空器维修人员执照且从业15年以上；④取得正高级职称的航运/维修专业技术人才。<br><br>
+<b>E类人才：</b><br>①持有甲类大副/大管轮证书且从业8年以上；②持有民用航空器维修人员执照且从业8年以上；③取得副高级职称或高级技师资格的航运/维修人才。</p></div>
+
+<div class="df"><h4>（十四）规划与工程建筑（工业）设计领域</h4>
+<p><b>A类人才：</b><br>①国家最高科技奖获得者；②中国科学院、中国工程院院士；③普利兹克建筑奖获得者；④发达国家最高学术权威机构会员。<br><br>
+<b>B类人才：</b><br>①国家科技奖一等奖（第一完成人）；②梁思成建筑奖获得者；③全国工程勘察设计大师；④中国建筑学会梁思成建筑奖获得者。<br><br>
+<b>C类人才：</b><br>①国家科技奖一等奖（第三完成人）、二等奖（第一完成人）；②中国优秀工业设计奖金奖（第一完成人）；③全国工程勘察设计大师；④光华龙腾奖中国设计业十大杰出青年。<br><br>
+<b>D类人才：</b><br>①国家科技奖二等奖（第三完成人）；②红点最佳设计奖（第一完成人）；③全国技术能手；④省级工程勘察设计大师；⑤取得美国建筑师协会（AIA）、英国皇家建筑师协会（RIBA）会员资格者。<br><br>
+<b>E类人才：</b><br>①红点奖（第一完成人）；②具有一级注册建筑师/结构工程师/建造师等执业资格且从业10年以上人才；③取得副高级职称或高级技师资格人才。</p></div>
+
+<div class="df"><h4>（十五）航天领域</h4>
+<p><b>A类人才：</b><br>①国家最高科技奖、国家科技奖特等奖（第一完成人）获得者；②中国科学院、中国工程院院士；③发达国家最高学术权威机构会员；④国家实验室主任、国防科技国家实验室主任。<br><br>
+<b>B类人才：</b><br>①国家科技奖特等奖（第二、三完成人）、一等奖（第一完成人）；②航天功勋奖章获得者；③国家重大科技专项技术副总师；④新兴国家最高学术权威机构会员。<br><br>
+<b>C类人才：</b><br>①国家科技奖一等奖（第二、三完成人）；②中国航天基金会奖钱学森杰出贡献奖；③航天系统总指挥/总设计师；④全国杰出专业技术人才。<br><br>
+<b>D类人才：</b><br>①国家科技奖二等奖（第三完成人）；②全国技术能手；③航天系统副总指挥/副总设计师；④省级重点实验室副主任；⑤具有10年以上航天核心子系统研制从业经历的高级管理人才。<br><br>
+<b>E类人才：</b><br>①航天系统主任设计师/主任工艺师；②取得相关领域高级职称或博士学位人才；③火箭链/卫星链/数据链企业部门副总经理以上管理人才。</p></div>
+
+<div class="df"><h4>（十六）海洋领域</h4>
+<p><b>A类人才：</b><br>①中华人民共和国国家勋章和国家荣誉称号获得者；②国家最高科技奖、国家科技奖特等奖（第一完成人）；③中国科学院、中国工程院院士；④发达国家最高学术权威机构会员；⑤国家实验室主任、首席科学家。<br><br>
+<b>B类人才：</b><br>①国家科技奖一等奖（第一完成人）；②全国创新争先奖章获得者；③国家科技重大专项技术副总师；④新兴国家最高学术权威机构会员；⑤国家工程研究中心/重点实验室主任。<br><br>
+<b>C类人才：</b><br>①国家科技奖一等奖（第二完成人）、二等奖（第一完成人）；②国家自然科学基金杰出青年基金项目负责人；③国家工程研究中心/重点实验室副主任；④全国优秀科技工作者。<br><br>
+<b>D类人才：</b><br>①国家科技奖二等奖（第二完成人）；②省科技奖一等奖（第一完成人）；③省级重点实验室/工程中心主任；④"深海勇士号"或"奋斗者号"载人潜水器高级潜航员。<br><br>
+<b>E类人才：</b><br>①省科技奖二等奖（第一完成人）；②取得相关领域副高级职称或博士学位人才；③载人潜水器中级潜航员；④高级技师（一级职业技能等级）海洋工程人才。</p></div>
+
+<div class="df"><h4>（十七）管理领域</h4>
+<p><b>A类人才：</b><br>①联合国秘书长、副秘书长；②发达国家正部级行政管理岗位任职经历人才；③中央企业管理层正职（比照省部级）；④U.S.News/QS/THE排名前200位世界知名大学校长。<br><br>
+<b>B类人才：</b><br>①联合国专门机构D级及以上职务人才；②发达国家司局级行政管理岗位任职经历人才；③中央企业管理层正职、一级子公司正职；④世界知名大学副校长；⑤QS商科排名前20位商学院院长。<br><br>
+<b>C类人才：</b><br>①联合国D级及以上职务人才；②发达国家司局级行政管理岗位经历人才；③中央企业部门管理层正职、一级子公司正职；④省属企业管理层正职；⑤世界知名大学副校长；⑥国际高水平科技期刊（JCR一、二区）总编辑。<br><br>
+<b>D类人才：</b><br>①联合国P3级及以上职务人才；②发达国家县处级行政管理岗位经历人才；③中央企业部门管理层副职、一级子公司副职；④省属企业管理层正副职；⑤专精特新"小巨人"企业主要经营管理人才；⑥国际高水平科技期刊（JCR一、二区）副总编辑、编委。<br><br>
+<b>E类人才：</b><br>①市属企业管理层正职；②三级养老机构高级管理人才；③世界500强/中国500强/海南100强企业推荐的科研技术骨干和管理人才；④专精特新中小企业主要经营管理人才；⑤国家高新技术企业科研技术骨干和管理人才。</p></div>
+
+<div class="pb"><h4>📌 申报说明</h4>
+<p>以上为《海南自由贸易港高层次人才分类标准（2026）》完整内容。符合上述任一条款的人才，可登录"海南政务服务网"（wssp.hainan.gov.cn）搜索"高层次人才认定"在线申请认定。具体认定以海南省人才服务中心审核为准。各条款由相应省级行业主管部门负责解释。</p></div>
+</div></div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg tb">55周岁以下</span> 硕士/博士研究生落户 <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省引进人才落户实施办法》（琼府〔2017〕66号）第二条第一款</div>
+<div class="df"><h4>文件原文（摘录）</h4><p>《海南省引进人才落户实施办法》第二条第一款：具有硕士以上学位（含硕士）的人员，年龄在55周岁以下的，可在海南省任一城镇申请落户。本人及其配偶、未成年子女均可随迁。本款所称"硕士以上学位"包括硕士研究生和博士研究生学历学位，全日制和非全日制均可。国外（境外）留学人员须提供教育部留学服务中心出具的《国外学历学位认证书》。</p></div>
+<b>适用人群：</b>具有硕士或博士研究生学历/学位的人员（全日制、非全日制均可）。海外留学人员需提供教育部留学服务中心《国外学历学位认证书》。<br><br>
+<b>条件要求：</b>① 硕士或博士研究生学历证书+学位证书（两证缺一不可）② 年龄55周岁以下（不含55周岁）③ 无强制社保要求，有劳动合同可加快审核<br><br>
+<b>随迁政策：</b>配偶及未成年子女可随迁<br><br>
+<b>办理流程：</b>① 准备学历学位证书原件+复印件2份+学信网认证报告2份（有效期内）② 海外学历提供教育部留学服务中心认证书原件+复印件2份 ③ 到落户地公安派出所提交申请，填写《海南省引进人才落户申请表》④ 审核5-7个工作日 ⑤ 审核通过后办理落户及随迁人员落户<br><br>
+<b>所需材料清单：</b>① 硕士/博士毕业证书原件+复印件2份 ② 硕士/博士学位证书原件+复印件2份 ③ 学信网《教育部学历证书电子注册备案表》2份 ④ 身份证原件+正反面复印件2份 ⑤ 户口簿原件+复印件2份 ⑥ 劳动合同（如有，建议提供）⑦ 随迁配偶：结婚证+配偶身份证+配偶户口簿 ⑧ 随迁子女：出生医学证明+子女户口簿 ⑨ 落户地址证明（四选一）⑩ 一寸白底彩照3张<br><br>
+<b>费用：</b>落户免费<br><br>
+<b>注意事项：</b>学信网验证报告有效期180天，过期需重新申请。证书遗失须回毕业院校补办《毕业证明书》。
+</div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg tb">55周岁以下</span> 全日制本科毕业生落户 <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省引进人才落户实施办法》（琼府〔2017〕66号）第二条第二款</div>
+<div class="df"><h4>文件原文（摘录）</h4><p>《海南省引进人才落户实施办法》第二条第二款：具有全日制普通高等教育本科学历并取得学士学位的人员，年龄在55周岁以下的，可在海南省任一城镇申请落户。本人及其配偶、未成年子女均可随迁。</p></div>
+<b>适用人群：</b>全日制普通高等教育本科毕业并持有毕业证+学士学位证书的人员。含全日制统招本科、全日制专升本。不含成人高等教育、自学考试、网络教育、开放教育等非全日制本科。<br><br>
+<b>条件要求：</b>① 全日制本科毕业证+学士学位证（两证齐全，缺一不可）② 年龄55周岁以下（不含55周岁）③ 无强制社保要求<br><br>
+<b>办理流程：</b>① 准备毕业证+学位证+学信网《教育部学历证书电子注册备案表》② 到落户地公安派出所提交申请 ③ 填写《海南省引进人才落户申请表》④ 审核5-7个工作日 ⑤ 审核通过后办理落户<br><br>
+<b>所需材料清单：</b>① 全日制本科毕业证原件+复印件2份 ② 学士学位证原件+复印件2份 ③ 学信网学历认证报告2份 ④ 身份证原件+正反面复印件2份 ⑤ 户口簿原件+复印件2份 ⑥ 劳动合同（如有，建议提供）⑦ 落户地址证明 ⑧ 一寸白底彩照3张<br><br>
+<b>费用：</b>落户免费
+</div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg tb">40周岁以下</span> 全日制大专毕业生落户 <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省引进人才落户实施办法》（琼府〔2017〕66号）第二条第三款</div>
+<div class="df"><h4>文件原文（摘录）</h4><p>《海南省引进人才落户实施办法》第二条第三款：具有全日制普通高等教育专科学历的人员，年龄在40周岁以下的，与海南省用人单位签订1年以上劳动合同或在本省创办企业（提供营业执照），可在海南省任一城镇申请落户。本人及其配偶、未成年子女均可随迁。</p></div>
+<b>适用人群：</b>全日制大专学历毕业生（含全日制高职院校毕业生）<br><br>
+<b>条件要求：</b>① 全日制大专毕业证书（学信网可查）② 年龄40周岁以下（不含40周岁）③ 在海南就业（1年以上劳动合同）或创业（营业执照）<br><br>
+<b>办理流程：</b>① 在海南就业（签1年以上劳动合同+缴社保）或注册公司/个体工商户 ② 准备毕业证+学信网认证+劳动合同或营业执照 ③ 到落户地派出所提交申请 ④ 填写落户申请表 ⑤ 审核5-7个工作日 ⑥ 办理落户+随迁<br><br>
+<b>所需材料：</b>① 全日制大专毕业证原件+复印件2份 ② 学信网认证报告2份 ③ 身份证+户口簿 ④ 劳动合同（1年以上）+社保缴纳证明 或 营业执照+经营流水 ⑤ 落户地址证明 ⑥ 随迁材料 ⑦ 一寸照片3张
+</div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg to">55周岁以下</span> 中级以上专业技术职称落户 <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省引进人才落户实施办法》（琼府〔2017〕66号）第三条</div>
+<div class="df"><h4>文件原文（摘录）</h4><p>《海南省引进人才落户实施办法》第三条：具有中级以上专业技术职称（含中级）且从事相应专业技术工作的人员，与海南省用人单位签订1年以上劳动合同或在本省创办企业，可在海南省任一城镇申请落户。中级职称人员年龄一般在55周岁以下，高级职称（副高/正高）人员年龄一般在65周岁以下。本人及其配偶、未成年子女均可随迁。</p></div>
+<b>适用人群：</b>具有中级及以上专业技术职称（如工程师、经济师、会计师、主治医师、高校讲师等）<br><br>
+<b>条件要求：</b>① 国家承认的中级及以上职称证书 ② 中级职称55周岁以下；高级职称65周岁以下 ③ 从事与职称相符的专业技术工作 ④ 1年以上劳动合同或营业执照<br><br>
+<b>办理流程：</b>① 确认职称证书有效 ② 准备职称证书+评审表/批准文件 ③ 外省职称先到人社部门确认/备案 ④ 到派出所提交落户申请 ⑤ 审核5-10个工作日 ⑥ 落户登记<br><br>
+<b>所需材料：</b>① 职称证书原件+复印件 ② 职称评审表或批准文件 ③ 劳动合同+社保缴纳证明 ④ 身份证+户口簿 ⑤ 落户地址证明 ⑥ 一寸照片3张
+</div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg tg2">高级技师55/技师40</span> 高级技师/技师落户 <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省引进人才落户实施办法》（琼府〔2017〕66号）第四条</div>
+<div class="df"><h4>文件原文（摘录）</h4><p>《海南省引进人才落户实施办法》第四条：具有高级技师（一级）、技师（二级）职业资格或职业技能等级证书的技能型人才，与海南省用人单位签订1年以上劳动合同或在本省创办企业，可在海南省任一城镇申请落户。高级技师年龄一般在55周岁以下，技师年龄一般在40周岁以下。本人及其配偶、未成年子女均可随迁。</p></div>
+<b>适用人群：</b>具有高级技师（一级）、技师（二级）职业资格或职业技能等级证书的技能型人才<br><br>
+<b>条件要求：</b>① 高级技师（一级）：55周岁以下 ② 技师（二级）：40周岁以下 ③ 证书须在国家职业资格目录内，人社部官网可查 ④ 在海南就业创业<br><br>
+<b>办理流程：</b>① 确认证书可在人社部官网查询 ② 签劳动合同或提供营业执照 ③ 准备资格证书+查询截图 ④ 到派出所提交申请 ⑤ 审核5-7个工作日 ⑥ 办理落户<br><br>
+<b>所需材料：</b>① 职业资格证书原件+复印件2份 ② 人社部官网查询截图 ③ 劳动合同+社保或营业执照 ④ 身份证+户口簿 ⑤ 落户地址证明 ⑥ 一寸照片3张
+</div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg tr">居住证+社保</span> 普通落户（居住证+社保满2年） <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省居住证实施办法》《海南省公安机关办理户口证件工作规范》</div><div class="df"><h4>文件原文（摘录）</h4><p>《海南省居住证实施办法》规定：在海南省居住的非本省户籍人员，可按规定申领海南省居住证。申领条件：在海南办理居住登记满6个月，有合法稳定就业、合法稳定住所或连续就读。居住证持有人享有与本地户籍人口同等的劳动就业、社会保险、住房保障、义务教育等基本公共服务。连续居住并缴纳社保满2年且符合落户条件的，可申请登记常住户口。</p></div>
+<b>适用人群：</b>不符合人才落户条件，但在海南省连续居住并缴纳社保的普通外来人员。<br><br>
+<b>条件要求：</b>① 持有有效《海南省居住证》（连续有效）② 在海南连续缴纳社保（养老+医疗）满2年（24个月）③ 有合法稳定住所④ 无犯罪记录<br><br>
+<b>办理流程：</b>① 到居住地派出所申领居住证（登记满6个月后领证）② 保持社保连续缴纳满24个月 ③ 准备居住证+社保清单+住所证明+无犯罪记录证明 ④ 到落户地派出所提交申请 ⑤ 派出所审核+入户调查（10-15个工作日）⑥ 审核通过后办理落户<br><br>
+<b>所需材料：</b>① 海南省居住证原件+复印件 ② 社保连续24个月缴纳清单（社保局打印盖章）③ 身份证+户口簿 ④ 稳定住所证明（房产证/租赁合同+备案）⑤ 无犯罪记录证明 ⑥ 随迁材料 ⑦ 一寸照片3张<br><br>
+<b>费用：</b>落户免费<br><br>
+<b>重要提示：</b>社保断缴需重新累计。居住证过期前30天内续签，过期失效需重新登记满6个月。
+</div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg tp">直系亲属</span> 投靠落户（夫妻/父母/子女） <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省公安机关办理户口证件工作规范》</div><div class="df"><h4>文件原文（摘录）</h4><p>《海南省公安机关办理户口证件工作规范》规定：夫妻投靠落户，以结婚登记满1年为条件，由申请人向被投靠人户籍所在地派出所提出申请；父母投靠子女落户，以父母达到法定退休年龄（男60周岁、女55周岁）为条件，需提供退休证明；未成年子女投靠父母落户不受年龄和年限限制。直系亲属投靠落户需提供亲属关系证明材料（结婚证、出生医学证明或公证书），经派出所核实后办理。</p></div>
+<b>适用人群：</b>配偶、父母、子女为海南省户籍居民，符合条件的直系亲属可申请投靠落户。<br><br>
+<b>条件要求：</b>① 夫妻投靠：结婚满1年 ② 父母投靠子女：父母达法定退休年龄（男60/女55周岁）③ 子女投靠父母：未成年子女（不满18周岁）<br><br>
+<b>办理流程：</b>① 由海南户籍一方向户籍所在地派出所提出申请 ② 准备亲属关系证明材料 ③ 派出所核实+入户调查 ④ 审核7-10个工作日 ⑤ 办理落户<br><br>
+<b>所需材料：</b>① 双方身份证+户口簿 ② 夫妻投靠：结婚证 ③ 父母投靠子女：出生医学证明/公证书+退休证 ④ 子女投靠父母：出生医学证明 ⑤ 落户地址证明 ⑥ 一寸照片各3张
+</div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg to">创业</span> 个体工商户/创业落户 <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省引进人才落户实施办法》及相关补充通知</div>
+<b>适用人群：</b>在海南省创办企业或从事个体经营的人员。<br><br>
+<b>条件要求：</b>① 在海南注册公司或个体工商户（正常经营）② 如具备学历/技能条件，按人才落户渠道申请更快捷 ③ 普通创业人员：连续经营满2年+连续纳税+有稳定经营场所<br><br>
+<b>办理流程：</b>① 注册公司/个体工商户，取得营业执照 ② 按人才落户或普通创业渠道申请 ③ 提供经营满2年证明+纳税证明 ④ 到经营场所所在地派出所申请 ⑤ 审核+实地核查（10-15个工作日）⑥ 落户<br><br>
+<b>所需材料：</b>① 营业执照原件+复印件 ② 经营场所证明 ③ 近2年纳税证明 ④ 学历/技能证书（如有）⑤ 身份证+户口簿 ⑥ 落户地址证明 ⑦ 一寸照片3张
+</div></div></div>
+</div>
+<div id="grp-enr" style="display:none">
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg tg2">户籍划片</span> 小学入学（户籍生） <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省义务教育阶段学生学籍管理实施细则》及各市县义务教育招生工作实施方案</div>
+<div class="df"><h4>文件原文（摘录）</h4><p>《海南省义务教育阶段学生学籍管理实施细则》规定：适龄儿童少年入学实行免试就近入学，以户籍所在地为主要依据，由教育行政部门统一划片安排入学。适龄儿童年满6周岁（截止当年8月31日）应当入学接受义务教育。具有海南户籍的适龄儿童，由其父母或其他法定监护人持相关材料，在规定时间内到划片学校或通过"海易办"平台办理入学手续。</p></div>
+<b>适用对象：</b>年满6周岁的适龄儿童（当年8月31日前出生，含8月31日），具有海南户籍。<br><br>
+<b>入学原则：</b>"户籍优先、划片入学"——以户籍所在地为主要依据，由教育部门统一划片分配至对口公办小学。<br><br>
+<b>条件要求：</b>① 适龄儿童及父母户籍迁入该片区满1年以上（重点学校要求满2年）② 在片区内有合法稳定住所<br><br>
+<b>办理流程：</b>① 关注当年招生方案（6-7月，教育局官网发布）② 登录"海易办"APP/小程序在线申请 ③ 填写信息+上传材料 ④ 学校在线初审（3-5个工作日）⑤ 教育部门复核+划片分配 ⑥ 查看录取结果（8月中旬）⑦ 到校注册报到（8月底）<br><br>
+<b>所需材料：</b>① 适龄儿童及父母双方户口簿 ② 出生医学证明 ③ 预防接种审核报告 ④ 父母双方身份证 ⑤ 房产证/不动产权证 或 租赁合同+租赁备案证明 ⑥ 入学人1寸照片2张<br><br>
+<b>费用：</b>公办小学免学费、免杂费、免教科书费
+</div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg to">非户籍</span> 小学入学（随迁子女/非户籍） <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省居住证实施办法》《海南省义务教育阶段随迁子女入学实施细则》及各市县实施细则</div><div class="df"><h4>文件原文（摘录）</h4><p>《海南省义务教育阶段随迁子女入学实施细则》规定：随迁子女入学以居住证为主要依据，实行以流入地政府为主、以公办学校为主的原则。父母持有有效居住证连续满1年且在海南连续缴纳社保满1年的，由居住地教育行政部门统筹安排至公办学校就读。各市县教育行政部门每年6-7月制定并公布随迁子女入学具体方案。</p></div>
+<b>适用对象：</b>不具有海南户籍，随父母在海南居住生活的适龄儿童（年满6周岁）。<br><br>
+<b>入学原则：</b>"以居住证+社保为主要依据，统筹安排"至有空余学位的公办学校。<br><br>
+<b>条件要求：</b>① 父母持有有效海南省居住证（连续满1年以上）② 父母在海南连续缴纳社保满1年以上 ③ 在海南有合法稳定住所<br><br>
+<b>办理流程：</b>① 确保父母居住证有效且社保连续满1年 ② 登录"海易办"在线申请随迁子女入学 ③ 上传居住证+社保+住所+儿童身份材料 ④ 教育部门统筹安排 ⑤ 查看分配结果 ⑥ 到指定学校报到注册<br><br>
+<b>所需材料：</b>① 父母双方海南省居住证 ② 父母社保连续1年以上缴纳清单 ③ 父母身份证+全家户口簿 ④ 出生医学证明 ⑤ 预防接种审核报告 ⑥ 住所证明 ⑦ 入学人1寸照片2张<br><br>
+<b>费用：</b>公办小学免学费
+</div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg tg2">户籍生</span> 初中入学（划片/直升） <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省义务教育阶段学生学籍管理实施细则》</div><div class="df"><h4>文件原文（摘录）</h4><p>《海南省义务教育阶段学生学籍管理实施细则》规定：初中入学实行划片对口、免试就近入学。由市县教育行政部门根据辖区内适龄学生人数、学校分布、学校规模等因素，科学划定每所初中学校的招生范围。九年一贯制学校小学毕业生直接升入本校初中部。学生户籍迁入该片区满一定年限的，按户籍优先原则安排入学。自有住房在片区内优先安排，租赁住房需租赁备案满1年。</p></div>
+<b>适用对象：</b>小学六年级毕业的海南户籍学生。<br><br>
+<b>入学原则：</b>"划片对口、免试就近入学"。按户籍划片分配至对口初中，九年一贯制学校小学部直升本校初中部。<br><br>
+<b>条件要求：</b>① 完成小学六年学业并取得毕业证 ② 户籍在学校划片范围内（热门学校要求迁入满2年）<br><br>
+<b>办理流程：</b>① 小学统一组织升学报名（6月）② 家长登录"海易办"确认升学信息 ③ 教育部门划片分配 ④ 各初中公布录取名单（8月中下旬）⑤ 到校报到注册（8月底）<br><br>
+<b>所需材料：</b>① 小学毕业证 ② 学生及父母双方户口簿 ③ 房产证/住所证明 ④ 学生学籍卡（小学提供）⑤ 学生1寸照片2张<br><br>
+<b>费用：</b>公办初中免学费、免杂费
+</div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg to">非户籍</span> 初中入学（随迁子女） <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省义务教育阶段随迁子女入学实施细则》</div>
+<b>适用对象：</b>不具有海南户籍，随父母在海南居住生活的小学六年级毕业学生。<br><br>
+<b>条件要求：</b>① 父母持有有效海南省居住证（连续满1年以上）② 父母在海南连续缴纳社保满1年以上 ③ 学生在海南省小学就读并取得学籍<br><br>
+<b>办理流程：</b>① 在海南就读小学的：由所在小学统一组织升学 ② 外地小学毕业来海南的：通过"海易办"提交入学+转学申请 ③ 上传居住证+社保+学籍材料 ④ 教育部门统筹安排至有空余学位的公办初中 ⑤ 查看分配结果到校报到<br><br>
+<b>所需材料：</b>① 父母双方海南省居住证 ② 父母社保缴纳清单（1年以上）③ 学生小学毕业证+学籍卡 ④ 学生及父母双方户口簿 ⑤ 住所证明 ⑥ 学生1寸照片2张
+</div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg tp">全省统考</span> 高中入学（中考/统招） <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省初中学业水平考试和高中阶段学校招生工作实施细则》</div>
+<div class="df"><h4>文件原文（摘录）</h4><p>海南省初中学业水平考试（中考）实行全省统一命题、统一考试、统一评卷。考试科目：语文120分、数学120分、英语120分（含听力20分）、物理80分、化学60分、道德与法治80分、历史80分、体育与健康50分（过程性评价10分+统一考试40分），总分910分。录取分四个批次：提前批（省属重点实验班）→第一批（省一级学校）→第二批（市县重点高中）→第三批（普通高中）。按志愿+分数从高到低录取。</p></div>
+<b>适用对象：</b>具有海南户籍或在海南就读初中的九年级学生。<br><br>
+<b>录取批次：</b>① 提前批：省属重点高中实验班、中外合作办学项目 ② 第一批：省一级学校（海南中学、海口一中、海南侨中、文昌中学等）③ 第二批：市县重点高中、省一级学校分校 ④ 第三批：普通高中、民办高中<br><br>
+<b>条件要求：</b>① 参加海南省当年中考并取得有效成绩 ② 报考省重点高中需海南户籍 ③ 综合素质评价达C等及以上 ④ 体育成绩达D等及以上<br><br>
+<b>办理流程：</b>① 初中统一组织中考报名（3-4月）→ ② 参加中考（6月25-27日）→ ③ 成绩公布+填报志愿（7月中旬）→ ④ 各批次录取（7月下旬至8月上旬）→ ⑤ 到校报到注册（8月底）<br><br>
+<b>费用：</b>公办高中按核定标准收费（一般每学期500-1500元）
+</div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg tg2">定向分配</span> 高中入学（指标到校） <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省优质普通高中招生指标到校工作方案》</div><div class="df"><h4>文件原文（摘录）</h4><p>《海南省优质普通高中招生指标到校工作方案》规定：省一级学校应将不低于50%的招生计划直接分配到辖区内的各初中学校，市县重点高中指标到校比例不低于45%。指标按各初中学校应届毕业生人数比例分配，并向农村学校和薄弱学校倾斜。享受指标到校的学生须具有该初中学校连续3年学籍并实际就读，中考成绩达到指标到校最低控制分数线。</p></div>
+<b>指标分配：</b>省一级学校指标到校比例不低于招生计划的50%，市县重点高中不低于45%。指标按各初中学校毕业生人数比例分配，兼顾农村学校和薄弱学校。<br><br>
+<b>条件要求：</b>① 具有该校连续3年学籍并实际在讀 ② 海南省户籍（或学籍满3年+父母一方在琼社保满3年）③ 中考成绩达到指标到校最低控制分数线（统招线下20-30分）<br><br>
+<b>办理方式：</b>保持连续学籍→正常参加中考→填报志愿时选择指标到校→初中学校按分配名额+成绩排序推荐→招生学校审核录取
+</div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg to">转学</span> 转学政策（中小学） <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省义务教育阶段学生学籍管理实施细则》第五章</div>
+<div class="df"><h4>文件原文（摘录）</h4><p>《海南省义务教育阶段学生学籍管理实施细则》第五章：学生因家庭搬迁、户籍迁移、父母工作调动等正当理由需要转学的，可申请办理转学手续。转学需经转入学校同意、转出学校核准，并在全国中小学生学籍信息管理系统中完成电子学籍档案转接。毕业年级原则上不办理转学。小学班额不超过45人、初中班额不超过50人的学校方可接收转入学生。</p></div>
+<b>适用对象：</b>因家庭搬迁、户籍迁移、父母工作调动等原因需要从外省（或省内跨市县）转入海南中小学就读的学生。<br><br>
+<b>条件要求：</b>① 学生具有海南户籍（或父母持有海南有效居住证）② 有正当转学理由 ③ 转入学校有空余学位（小学≤45人/班，初中≤50人/班）④ 毕业年级不办转学<br><br>
+<b>办理流程（6步）：</b>① 向转入学校提交转学申请，确认有空余学位 ② 转入学校开具《同意接收证明》③ 转出学校在学籍系统发起转学申请 ④ 转出学校主管教育部门审核 ⑤ 转入学校主管教育部门审核 ⑥ 学籍系统完成电子档案转接（15个工作日内）<br><br>
+<b>所需材料：</b>① 转学申请表（一式四份）② 学生及父母户口簿 ③ 住所证明 ④ 学生学籍卡+成绩单 ⑤ 转学理由证明 ⑥ 父母双方身份证<br><br>
+<b>提示：</b>高中阶段转学需经海南省教育厅审批，名额有限。普通高中学生不得转入省一级学校。
+</div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg tb">民办</span> 民办学校入学 <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省规范民办义务教育发展实施方案》</div><div class="df"><h4>文件原文（摘录）</h4><p>《海南省规范民办义务教育发展实施方案》规定：民办义务教育学校招生纳入审批地统一管理，与公办学校同步招生。对报名人数超过招生计划的民办学校，实行电脑随机派位录取，不得以任何形式选拔学生。民办学校应在审批机关管辖区域内招生，经批准可适当跨区域招生但不超过总计划的30%。公民办学校同步登记报名、同步招生录取、同步注册学籍。</p></div>
+<b>入学原则：</b>① 公民同招：公办民办同步招生、同步录取、同步注册学籍 ② 超额摇号：报名人数超过招生计划，100%电脑随机派位 ③ 不得以面试/评测/证书选拔学生<br><br>
+<b>招生范围：</b>主要在审批机关管辖的市县域内招生；经批准可跨区域招生（不超过总计划30%）<br><br>
+<b>办理流程：</b>① 登录"海易办"在线报名（限选一所）② 学校审核资格 ③ 报名≤计划→直接录取；报名>计划→电脑摇号 ④ 公布结果 ⑤ 到校缴费注册<br><br>
+<b>所需材料：</b>① 学生户口簿 ② 出生医学证明 ③ 父母双方身份证 ④ 住所证明 ⑤ 预防接种审核报告（小学）<br><br>
+<b>费用：</b>按学校核定标准收费。海口民办小学一般每学期8000-30000元不等。
+</div></div></div>
+</div>
+<div id="grp-rel" style="display:none">
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg tg2">住房</span> 人才住房补贴政策 <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省人才住房保障和购房补贴实施办法》</div>
+<div class="df"><h4>文件原文（摘录）</h4><p>《海南省人才住房保障和购房补贴实施办法》规定：2018年5月13日后引进在琼就业创业的人才，可申请住房租赁补贴或购房补贴。补贴标准：（一）高层次人才安家补贴：A类200万元、B类100万元、C类80万元（分5年发放）；（二）住房租赁补贴：硕士/博士2000元/月、本科1500元/月（不超36个月）；（三）购房补贴：硕士/博士2.4万元/年、本科1.8万元/年（不超3年）。申请条件：在琼就业并签订3年以上劳动合同；缴纳社保和个税；本人及配偶在海南无自有住房；未享受过海南住房优惠政策。</p></div>
+<b>申请流程：</b>向用人单位提交申请→用人单位初审→报送市县人才服务窗口→人才部门+住建部门联合审核→公示5个工作日→按季度发放<br><br>
+<b>所需材料：</b>身份证、高层次人才证书/学历学位证书、劳动合同、社保缴纳证明、无房证明、结婚证（已婚）
+</div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg tg2">税收</span> 自贸港个人所得税优惠 <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南自由贸易港建设总体方案》《财政部 税务总局关于海南自由贸易港高端紧缺人才个人所得税政策的通知》（财税〔2020〕32号）</div>
+<div class="df"><h4>文件原文（摘录）</h4><p>财税〔2020〕32号通知规定：对在海南自由贸易港工作的高端人才和紧缺人才，其个人所得税实际税负超过15%的部分，予以免征。适用条件：一个纳税年度内在海南累计居住满183天；属于海南省认定的高端人才或紧缺人才范围；与海南注册企业签订1年以上劳动合同或创办企业。办理方式：人才部门认定资格后，在个税年度汇算清缴时自动计算减免，通过"个人所得税"APP或自然人电子税务局申报即可享受。执行期限至2025年底。</p></div>
+</div></div></div>
+<div class="ac"><button class="ab" onclick="ta(this)"><span class="tg tg2">优待</span> 子女随迁入学优待政策 <span class="ar">▼</span></button><div class="a1"><div class="a2">
+<div class="pb"><h4>政策依据</h4>《海南省高层次人才子女入学实施办法》《海南省引进人才子女入园入学管理办法》</div>
+<div class="df"><h4>文件原文（摘录）</h4><p>《海南省高层次人才子女入学实施办法》规定：A/B/C类高层次人才子女可在全省范围内选择公办学校就读，由省教育厅统筹安排；D/E类高层次人才子女在居住地所在市县范围内优先安排到公办学校就读。高层次人才子女转学，教育部门应在10个工作日内办结。申请时不受户籍、划片范围、社保缴纳等条件限制。</p></div>
+<b>申请流程：</b>登陆"海易办"→选择"高层次人才子女入学"通道→上传高层次人才证书+子女关系证明→选择意向学校→教育部门统筹安排→学校通知报到<br><br>
+<b>所需材料：</b>高层次人才证书、子女出生医学证明、子女及父母户口簿、住所证明、预防接种审核报告（小学）
+</div></div></div>
+</div>
+</div></div></section>
+<section class="se" id="adapt">
+<div class="st">自身适配评估</div>
+<div class="sd">选择您的个人条件，系统自动匹配适用的落户政策、入学政策及详细办理流程</div>
+<div class="ms">
+<div class="cd" style="position:sticky;top:80px">
+<div class="ch"><h3>选择您的条件</h3></div>
+<div class="th"><p>请从以下各维度选择符合您实际情况的选项，选择完成后点击"匹配政策"按钮，系统将自动在右侧生成可适配的所有政策及操作详情。</p></div>
+<div class="fg"><label>① 您属于以下哪种身份？（可多选）</label>
+<select id="sel-identity" multiple size="6" style="width:100%;padding:10px 12px;border:1.5px solid #E5E7EB;border-radius:8px;font-size:14px;height:auto">
+<option value="high-talent">高层次人才（A/B/C类）</option>
+<option value="high-talent-de">高层次人才（D/E类）</option>
+<option value="master">硕士/博士研究生</option>
+<option value="bachelor">全日制本科毕业生</option>
+<option value="college">全日制大专毕业生</option>
+<option value="mid-level">中级及以上专业技术职称</option>
+<option value="senior-tech">高级技师/技师</option>
+<option value="worker">普通务工人员</option>
+<option value="business">创业/个体工商户</option>
+<option value="family">海南户籍居民家属（投靠）</option>
+</select></div>
+<div class="fg"><label>② 您的年龄</label>
+<select id="sel-age"><option value="">请选择年龄段</option>
+<option value="under40">40周岁以下</option>
+<option value="40-55">40-55周岁</option>
+<option value="55-65">55-65周岁</option>
+<option value="over65">65周岁以上</option>
+</select></div>
+<div class="fg"><label>③ 是否有子女需要入学？</label>
+<select id="sel-child"><option value="">请选择</option>
+<option value="no-child">暂无子女入学需求</option>
+<option value="primary">有——小学入学</option>
+<option value="middle">有——初中入学</option>
+<option value="highschool">有——高中入学</option>
+<option value="transfer">有——转学（中小学）</option>
+</select></div>
+<div class="fg"><label>④ 在海南是否有连续缴纳社保？</label>
+<select id="sel-social"><option value="">请选择</option>
+<option value="no-social">无</option>
+<option value="less1">有，不满1年</option>
+<option value="1-2year">有，1年以上不满2年</option>
+<option value="over2">有，连续2年以上</option>
+</select></div>
+<div class="fg"><label>⑤ 是否持有海南居住证？</label>
+<select id="sel-residence"><option value="">请选择</option>
+<option value="no-res">无</option>
+<option value="has-res-less1">有，不满1年</option>
+<option value="has-res-over1">有，连续满1年以上</option>
+</select></div>
+<div class="fg"><label>⑥ 是否有以下证书/资质？（可多选）</label>
+<select id="sel-cert" multiple size="4" style="width:100%;padding:10px 12px;border:1.5px solid #E5E7EB;border-radius:8px;font-size:14px;height:auto">
+<option value="high-cert">高层次人才认定证书</option>
+<option value="mid-level-cert">中级以上职称证书</option>
+<option value="senior-tech-cert">高级技师/技师职业资格证书</option>
+<option value="none-cert">以上均无</option>
+</select></div>
+<div style="margin-top:8px"><button class="btn bp" onclick="matchPolicy()" style="width:100%;justify-content:center">匹配政策</button>
+<button class="btn bs" onclick="resetForm()" style="width:100%;justify-content:center;margin-top:8px">清空重选</button></div>
+</div>
+<div class="cd" id="result-panel">
+<div class="ch"><h3>适配结果</h3></div>
+<div class="th" id="result-empty" style="text-align:center;padding:32px"><p style="color:var(--n5);font-size:14px">请选择您的条件后点击"匹配政策"，系统将根据您的各项条件自动匹配适用的政策、办理流程和材料清单。</p></div>
+<div id="result-content" class="mr"></div>
+</div></div></section>
+<section class="se" id="contact">
+<div class="st">咨询通道</div>
+<div class="sd">如有落户或入学相关问题，欢迎通过以下方式联系我们</div>
+<div style="max-width:600px;margin:0 auto">
+<div class="ci"><span class="bi" style="font-size:36px">📧</span><h4>电子邮箱</h4><p><a href="mailto:214102425@qq.com" style="color:var(--g0);text-decoration:none;font-size:16px;font-weight:600">214102425@qq.com</a></p><p style="font-size:12px;color:var(--n4)">工作日24小时内回复</p></div>
+<div class="ci"><span class="bi" style="font-size:36px">📞</span><h4>联系电话</h4><p style="font-size:16px;font-weight:600;color:var(--n8)">13787699777（周）</p><p style="font-size:12px;color:var(--n4)">工作日 9:00-12:00, 14:00-18:00</p></div>
+<div class="ci" style="background:var(--gb);border-color:#C6E9D8"><span class="bi" style="font-size:36px">🏢</span><h4>服务说明</h4><p style="font-size:13px;color:var(--n6)">本平台提供海南省落户政策及入学政策的查询与自助适配服务。具体办理以各市县公安派出所、教育局最终审核为准。</p></div>
+</div>
+</section>
+</main>
+</div>
+<footer class="ft"><p>海南落户入学自助服务系统</p><p style="font-size:12px;margin-top:4px;opacity:.7">本平台信息仅供参考，政策以海南省各级政府官方发布为准</p></footer>
+<script>
+function ta(e){e.classList.toggle("on");var p=e.nextElementSibling;if(p.style.maxHeight&&p.style.maxHeight!="0px"){p.style.maxHeight="0"}else{p.style.maxHeight=p.scrollHeight+"px"}}
+function sc(e,id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
+function swt2(id,el){document.getElementById("grp-stl").style.display="none";document.getElementById("grp-enr").style.display="none";document.getElementById("grp-rel").style.display="none";document.getElementById("grp-"+id).style.display="block";document.querySelectorAll(".cd .btn").forEach(function(b){b.classList.remove("bp");b.classList.add("bs")});el.classList.remove("bs");el.classList.add("bp")}
+function gsv(id){var s=document.getElementById(id);var r=[];for(var i=0;i<s.options.length;i++){if(s.options[i].selected)r.push(s.options[i].value)}return r}
+function gv(id){var e=document.getElementById(id);return e?e.value:""}
+function matchPolicy(){
+var ident=gsv("sel-identity");var age=gv("sel-age");var child=gv("sel-child");var social=gv("sel-social");var residence=gv("sel-residence");var cert=gsv("sel-cert");
+if(ident.length===0){alert("请至少选择一项身份类型");return}
+var matched=[];
+var iH=(ident.indexOf("high-talent")>=0||ident.indexOf("high-talent-de")>=0);
+var iM=ident.indexOf("master")>=0;var iB=ident.indexOf("bachelor")>=0;var iC=ident.indexOf("college")>=0;
+var iL=ident.indexOf("mid-level")>=0;var iS=ident.indexOf("senior-tech")>=0;
+var iW=ident.indexOf("worker")>=0;var iBus=ident.indexOf("business")>=0;var iF=ident.indexOf("family")>=0;
+var hHC=cert.indexOf("high-cert")>=0;var hMC=cert.indexOf("mid-level-cert")>=0;var hSC=cert.indexOf("senior-tech-cert")>=0;
+if(iH||hHC){matched.push({id:"s01",type:"settlement",r:"高层次人才身份或持有人才认定证书"})}
+if(iM){matched.push({id:"s02",type:"settlement",r:"具有硕士/博士研究生学历"})}
+if(iB&&(age==="under40"||age==="40-55")){matched.push({id:"s03",type:"settlement",r:"全日制本科毕业生且年龄55周岁以下"})}
+if(iC&&age==="under40"){matched.push({id:"s04",type:"settlement",r:"全日制大专毕业生且年龄40周岁以下"})}
+if(iL||hMC){matched.push({id:"s05",type:"settlement",r:"持有中级以上职称证书"})}
+if(iS||hSC){matched.push({id:"s06",type:"settlement",r:"持有高级技师/技师职业资格证书"})}
+if((iW||iBus)&&social==="over2"&&(residence==="has-res-over1"||residence==="has-res-less1")){matched.push({id:"s07",type:"settlement",r:"符合普通落户条件（居住证+社保满2年）"})}
+if(iF){matched.push({id:"s08",type:"settlement",r:"选择投靠亲属落户"})}
+if(iBus&&(social==="over2"||social==="1-2year")){matched.push({id:"s09",type:"settlement",r:"在海南创业/经营"})}
+if(child==="primary"){matched.push({id:"e01",type:"enrollment",r:"有子女需读小学"})}
+if(child==="primary"&&(residence!=="has-res-over1"||social==="no-social"||social==="")){if(!matched.some(function(m){return m.id==="e02"}))matched.push({id:"e02",type:"enrollment",r:"有子女需读小学（非户籍适用）"})}
+if(child==="middle"){matched.push({id:"e03",type:"enrollment",r:"有子女需读初中"})}
+if(child==="middle"&&(residence!=="has-res-over1"||social==="no-social"||social==="")){if(!matched.some(function(m){return m.id==="e04"}))matched.push({id:"e04",type:"enrollment",r:"有子女需读初中（非户籍适用）"})}
+if(child==="highschool"){matched.push({id:"e05",type:"enrollment",r:"有子女需读高中"})}
+if(child==="highschool"){matched.push({id:"e06",type:"enrollment",r:"有子女需读高中（指标到校适用）"})}
+if(child==="transfer"){matched.push({id:"e07",type:"enrollment",r:"有转学需求"})}
+if(iH||iM||iB||iC||hHC){matched.push({id:"r03",type:"related",r:"属引进人才，子女可享入学优待"})}
+if(iH||iM||iB||iC||iL||iS||hHC||hMC||hSC){matched.push({id:"r01",type:"related",r:"属引进人才，可申请住房补贴"})}
+if(iH||iM||iB||iC||hHC){matched.push({id:"r02",type:"related",r:"属引进人才，可享个税优惠"})}
+var seen={};matched=matched.filter(function(m){if(seen[m.id])return false;seen[m.id]=true;return true})
+renderResult(matched)}
+function renderResult(matched){
+var empty=document.getElementById("result-empty");var content=document.getElementById("result-content");
+if(empty){empty.style.display="none"}content.classList.remove("mr")
+var labels={"settlement":"落户政策","enrollment":"入学政策","related":"配套政策"};
+var html="<div style=\"margin-bottom:20px;font-size:15px;font-weight:700;color:var(--g2)\">共为您匹配到 "+matched.length+" 项适用政策</div>";
+var types={settlement:[],enrollment:[],related:[]};
+matched.forEach(function(m){if(types[m.type])types[m.type].push(m)})
+var order=["settlement","enrollment","related"];
+order.forEach(function(t){
+if(types[t].length===0)return;
+html+="<div class=\"mta\"><h4>"+labels[t]+" ("+types[t].length+"项)</h4></div>";
+types[t].forEach(function(m){
+var target=null /* supported in modern browsers */
+html+="<div class=\"ac\"><button class=\"ab\" onclick=\"ta(this)\"><span class=\"tg tp\">推荐</span> "+m.r+"<span class=\"ar\">▼</span></button><div class=\"a1\"><div class=\"a2\"><div class=\"pb\"><h4>匹配依据</h4>"+m.r+"</div><p style=\"font-size:13px;color:var(--n5);margin:8px 0\">请在上方政策汇总栏目中展开对应条目查看完整文件内容。</p></div></div></div>"
+})})
+html+="<div class=\"th\" style=\"margin-top:16px\"><p style=\"font-size:13px;line-height:1.8\">以上匹配结果仅供参考，具体办理以各市县公安派出所、教育局最终审核意见为准。如有疑问请拨打 13787699777（周）。</p></div>";
+content.innerHTML=html;
+var all=content.querySelectorAll(".a1");if(all.length>0){all[0].style.maxHeight=all[0].scrollHeight+"px";if(all[0].previousElementSibling)all[0].previousElementSibling.classList.add("on")}}
+function resetForm(){["sel-identity","sel-age","sel-child","sel-social","sel-residence","sel-cert"].forEach(function(id){var e=document.getElementById(id);if(!e)return;if(e.tagName==="SELECT"){e.selectedIndex=-1;for(var i=0;i<e.options.length;i++)e.options[i].selected=false}});var empty=document.getElementById("result-empty");if(empty)empty.style.display="block";document.getElementById("result-content").classList.add("mr")}
+
+// Sidebar interaction
+document.addEventListener('DOMContentLoaded', function(){
+  // Click handler for sidebar main links
+  document.querySelectorAll('.sidelink').forEach(function(link){
+    link.addEventListener('click', function(e){
+      document.querySelectorAll('.sidelink').forEach(function(l){l.classList.remove('on')});
+      this.classList.add('on');
+    });
+  });
+  // Click handler for sub-links
+  document.querySelectorAll('.sub-link').forEach(function(link){
+    link.addEventListener('click', function(e){
+      document.querySelectorAll('.sub-link').forEach(function(l){l.classList.remove('on')});
+      this.classList.add('on');
+    });
+  });
+  // Scroll spy
+  var sidebarLinks = document.querySelectorAll('.sidelink');
+  var sections = [];
+  sidebarLinks.forEach(function(link){
+    var target = link.getAttribute('data-target');
+    if(target){var el=document.getElementById(target);if(el)sections.push({el:el,link:link})}
+  });
+  function updateActive(){
+    var scrollPos = window.scrollY + 120;
+    var current = sections[0];
+    sections.forEach(function(s){
+      if(s.el.offsetTop <= scrollPos) current = s;
+    });
+    sections.forEach(function(s){s.link.classList.remove('on')});
+    if(current) current.link.classList.add('on');
+  }
+  window.addEventListener('scroll', updateActive);
+  updateActive();
+});
+
+</script>
+</body></html>
+
+
+
+
+
+
+
